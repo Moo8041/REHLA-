@@ -69,13 +69,20 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .fact{font-size:20px;font-weight:500;min-height:110px;display:flex;align-items:center;border-inline-start:4px solid var(--coral);padding-inline-start:14px;margin:8px 0}
 .note{color:var(--mute);font-size:13px;text-align:center;margin-top:16px}
 [hidden]{display:none!important}
+.lang{font-size:15px;min-height:40px;padding:6px 14px;background:var(--card);border-color:var(--line)}
+.topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+html[dir=ltr] .topr{align-items:flex-end}
+html[dir=ltr] body{font-family:Tajawal,system-ui,sans-serif}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>رحلة ممتعة</h1><p>تسلية خفيفة لين توصل</p></div>
-    <div class="clock"><b id="clk">00:00</b><small>مدة الرحلة</small></div>
+    <div><h1 data-i="title">رحلة ممتعة</h1><p data-i="sub">تسلية خفيفة لين توصل</p></div>
+    <div class="topr">
+      <button class="lang" id="lang" aria-label="Change language / تغيير اللغة">English</button>
+      <div class="clock"><b id="clk">00:00</b><small data-i="clock">مدة الرحلة</small></div>
+    </div>
   </div>
 
   <div class="road" aria-hidden="true">
@@ -105,55 +112,55 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
     </svg>
   </div>
 
-  <div class="who" role="group" aria-label="اختر الفئة">
-    <button data-m="kids" aria-pressed="false">أطفال<small>أسئلة سهلة وألعاب أبسط</small></button>
-    <button data-m="adults" aria-pressed="true">كبار<small>أسئلة أصعب وتحدّي أكبر</small></button>
+  <div class="who" role="group">
+    <button data-m="kids" aria-pressed="false"><span data-i="kids">أطفال</span><small data-i="kidsSub">أسئلة سهلة وألعاب أبسط</small></button>
+    <button data-m="adults" aria-pressed="true"><span data-i="adults">كبار</span><small data-i="adultsSub">أسئلة أصعب وتحدّي أكبر</small></button>
   </div>
 
   <div class="tabs" role="tablist">
-    <button role="tab" data-t="quiz" aria-selected="true">مسابقة</button>
-    <button role="tab" data-t="riddle" aria-selected="false">ألغاز</button>
-    <button role="tab" data-t="xo" aria-selected="false">إكس أو</button>
-    <button role="tab" data-t="mem" aria-selected="false">الذاكرة</button>
-    <button role="tab" data-t="fact" aria-selected="false">هل تعلم؟</button>
+    <button role="tab" data-t="quiz" aria-selected="true" data-i="tQuiz">مسابقة</button>
+    <button role="tab" data-t="riddle" aria-selected="false" data-i="tRiddle">ألغاز</button>
+    <button role="tab" data-t="xo" aria-selected="false" data-i="tXo">إكس أو</button>
+    <button role="tab" data-t="mem" aria-selected="false" data-i="tMem">الذاكرة</button>
+    <button role="tab" data-t="fact" aria-selected="false" data-i="tFact">هل تعلم؟</button>
   </div>
 
   <section class="card" id="quiz">
-    <div class="meta"><span id="qn"></span><span>النقاط: <b id="qs">0</b> · أفضل نتيجة: <b id="qb">0</b></span></div>
+    <div class="meta"><span id="qn"></span><span><span data-i="score">النقاط</span>: <b id="qs">0</b> · <span data-i="best">أفضل نتيجة</span>: <b id="qb">0</b></span></div>
     <div class="q" id="qt"></div>
     <div class="opts" id="qo"></div>
-    <button class="main" id="qnext" hidden>السؤال التالي</button>
+    <button class="main" id="qnext" hidden></button>
   </section>
 
   <section class="card" id="riddle" hidden>
-    <div class="meta"><span id="rn"></span><span>فكّر قبل ما تكشف</span></div>
+    <div class="meta"><span id="rn"></span><span data-i="think">فكّر قبل ما تكشف</span></div>
     <div class="riddle" id="rt"></div>
     <div class="ans" id="ra"></div>
-    <div class="row"><button class="ghost" id="rshow">اكشف الجواب</button><button class="main" style="margin:0" id="rnext">لغز ثاني</button></div>
+    <div class="row"><button class="ghost" id="rshow" data-i="reveal">اكشف الجواب</button><button class="main" style="margin:0" id="rnext" data-i="nextRiddle">لغز ثاني</button></div>
   </section>
 
   <section class="card" id="xo" hidden>
-    <h2>أنت ✕ ضد الجوال ◯</h2>
-    <div class="status" id="xs">دورك</div>
+    <h2 data-i="xoTitle">أنت ✕ ضد الجوال ◯</h2>
+    <div class="status" id="xs"></div>
     <div class="xo" id="xb"></div>
-    <div class="meta" style="justify-content:center;gap:16px"><span>فوزك: <b id="xw">0</b></span><span>تعادل: <b id="xd">0</b></span><span>الجوال: <b id="xl">0</b></span></div>
-    <button class="main" id="xr">جولة جديدة</button>
+    <div class="meta" style="justify-content:center;gap:16px;flex-wrap:wrap"><span><span data-i="wins">فوزك</span>: <b id="xw">0</b></span><span><span data-i="draws">تعادل</span>: <b id="xd">0</b></span><span><span data-i="phone">الجوال</span>: <b id="xl">0</b></span></div>
+    <button class="main" id="xr" data-i="newRound">جولة جديدة</button>
   </section>
 
   <section class="card" id="mem" hidden>
-    <h2>طابق الأشكال</h2>
-    <div class="meta"><span>المحاولات: <b id="mt">0</b></span><span id="mm"></span></div>
+    <h2 data-i="memTitle">طابق الأشكال</h2>
+    <div class="meta"><span><span data-i="tries">المحاولات</span>: <b id="mt">0</b></span><span id="mm"></span></div>
     <div class="mem" id="mb"></div>
-    <button class="main" id="mr">ابدأ من جديد</button>
+    <button class="main" id="mr" data-i="restart">ابدأ من جديد</button>
   </section>
 
   <section class="card" id="fact" hidden>
-    <h2>هل تعلم؟</h2>
+    <h2 data-i="tFact">هل تعلم؟</h2>
     <div class="fact" id="ft"></div>
-    <button class="main" id="fn">معلومة ثانية</button>
+    <button class="main" id="fn" data-i="nextFact">معلومة ثانية</button>
   </section>
 
-  <p class="note">بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب</p>
+  <p class="note" data-i="note">بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب</p>
 </div>
 
 <script>
@@ -162,10 +169,28 @@ const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* المحتوى مقسّم: kids للأطفال، adults للكبار */
-const DATA={
+/* نصوص الواجهة بالعربي والإنجليزي */
+const UI={
+ar:{title:'رحلة ممتعة',sub:'تسلية خفيفة لين توصل',clock:'مدة الرحلة',kids:'أطفال',kidsSub:'أسئلة سهلة وألعاب أبسط',adults:'كبار',adultsSub:'أسئلة أصعب وتحدّي أكبر',
+ tQuiz:'مسابقة',tRiddle:'ألغاز',tXo:'إكس أو',tMem:'الذاكرة',tFact:'هل تعلم؟',score:'النقاط',best:'أفضل نتيجة',think:'فكّر قبل ما تكشف',reveal:'اكشف الجواب',nextRiddle:'لغز ثاني',
+ xoTitle:'أنت ✕ ضد الجوال ◯',wins:'فوزك',draws:'تعادل',phone:'الجوال',newRound:'جولة جديدة',memTitle:'طابق الأشكال',tries:'المحاولات',restart:'ابدأ من جديد',nextFact:'معلومة ثانية',
+ note:'بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب',langBtn:'English',
+ qOf:(i,n)=>'سؤال '+i+' من '+n,roundOver:'انتهت الجولة',result:(s,n)=>'نتيجتك '+s+' من '+n,great:'ممتاز! ',nice:'حلو! ',nextQ:'السؤال التالي',seeResult:'شوف النتيجة',newQuiz:'جولة جديدة',
+ rOf:(i,n)=>'لغز '+i+' من '+n,answer:'الجواب: ',yourTurn:'دورك',thinking:'الجوال يفكر…',won:'فزت! أحسنت',lost:'فاز الجوال هالمرة',draw:'تعادل',
+ memHint:'اقلب بطاقتين متشابهتين',memBest:n=>'أفضل نتيجة: '+n+' محاولة',memDone:(t,b)=>'خلصت في '+t+' محاولة · أفضل نتيجة: '+b,cell:'خانة ',card:'بطاقة '},
+en:{title:'Fun Ride',sub:'Light fun until you arrive',clock:'Ride time',kids:'Kids',kidsSub:'Easy questions, simpler games',adults:'Adults',adultsSub:'Harder questions, bigger challenge',
+ tQuiz:'Quiz',tRiddle:'Riddles',tXo:'Tic-Tac-Toe',tMem:'Memory',tFact:'Did you know?',score:'Score',best:'Best',think:'Think before you reveal',reveal:'Show answer',nextRiddle:'Next riddle',
+ xoTitle:'You ✕ vs the phone ◯',wins:'You',draws:'Draws',phone:'Phone',newRound:'New round',memTitle:'Match the shapes',tries:'Tries',restart:'Start over',nextFact:'Another fact',
+ note:'Works offline after the first visit · No passenger data is collected',langBtn:'عربي',
+ qOf:(i,n)=>'Question '+i+' of '+n,roundOver:'Round over',result:(s,n)=>'You scored '+s+' of '+n,great:'Excellent! ',nice:'Nice! ',nextQ:'Next question',seeResult:'See result',newQuiz:'New round',
+ rOf:(i,n)=>'Riddle '+i+' of '+n,answer:'Answer: ',yourTurn:'Your turn',thinking:'The phone is thinking…',won:'You won! Well done',lost:'The phone won this time',draw:'Draw',
+ memHint:'Flip two matching cards',memBest:n=>'Best: '+n+' tries',memDone:(t,b)=>'Done in '+t+' tries · Best: '+b,cell:'Cell ',card:'Card '}
+};
+
+/* المحتوى: لكل لغة قسم للأطفال وقسم للكبار */
+const CONTENT={
+ar:{
 kids:{
- rounds:6, aiMistake:.5, pairs:6,
  quiz:[
   ['كم عدد أيام الأسبوع؟',['7','5','6','10']],
   ['أي حيوان يُسمّى سفينة الصحراء؟',['الجمل','الحصان','الفيل','الغزال']],
@@ -202,7 +227,6 @@ kids:{
  ]
 },
 adults:{
- rounds:8, aiMistake:.12, pairs:8,
  quiz:[
   ['في أي عام أُعلن توحيد المملكة باسم المملكة العربية السعودية؟',['1932','1902','1945','1953']],
   ['كم عدد المناطق الإدارية في المملكة العربية السعودية؟',['13','11','15','9']],
@@ -240,9 +264,89 @@ adults:{
   'أُعلن توحيد المملكة باسم المملكة العربية السعودية في 23 سبتمبر 1932، وهو اليوم الوطني.',
   'يولد الإنسان بعظام أكثر من البالغ، لأن بعضها يلتحم مع النمو حتى تصبح 206 عظمة.'
  ]
-}};
-let mode=store.get('mode','adults');if(!DATA[mode])mode='adults';
-const D=()=>DATA[mode];
+}},
+en:{
+kids:{
+ quiz:[
+  ['How many days are in a week?',['7','5','6','10']],
+  ['Which animal is called the ship of the desert?',['Camel','Horse','Elephant','Gazelle']],
+  ['How many legs does a spider have?',['8','6','4','10']],
+  ['Which fruit is yellow and long?',['Banana','Apple','Grape','Orange']],
+  ['How many seasons are in a year?',['4','3','5','2']],
+  ['Which animal is called the king of the jungle?',['Lion','Tiger','Bear','Wolf']],
+  ['If you mix blue and yellow, what colour do you get?',['Green','Red','Purple','Brown']],
+  ['How many fingers are on both hands together?',['10','8','5','12']],
+  ['Which planet do we live on?',['Earth','The Moon','The Sun','Mars']],
+  ['Where do fish live?',['In water','In trees','In the desert','In caves']],
+  ['Which bird can\'t fly but is a great swimmer?',['Penguin','Pigeon','Falcon','Sparrow']],
+  ['What do bees make?',['Honey','Milk','Bread','Juice']]
+ ],
+ riddles:[
+  ['What has teeth but can\'t bite?','A comb'],
+  ['What has a neck but no head?','A bottle'],
+  ['What has hands but can\'t clap?','A clock'],
+  ['What has four legs but can\'t walk?','A chair'],
+  ['What has pages but isn\'t a tree?','A book'],
+  ['What has an eye but can\'t see?','A needle'],
+  ['What is full of holes but still holds water?','A sponge'],
+  ['What shines in the sky at night but hides during the day?','The stars']
+ ],
+ facts:[
+  'An octopus has three hearts!',
+  'Elephants can\'t jump.',
+  'Bees make honey from flower nectar.',
+  'The giraffe is the tallest animal on Earth.',
+  'Penguins can\'t fly, but they are excellent swimmers.',
+  'An ostrich\'s eye is bigger than its brain.',
+  'A starfish is not a fish, and it has no brain.',
+  'Camels can go for many days without drinking water.'
+ ]
+},
+adults:{
+ quiz:[
+  ['In which year was the Kingdom unified under the name Saudi Arabia?',['1932','1902','1945','1953']],
+  ['How many administrative regions does Saudi Arabia have?',['13','11','15','9']],
+  ['What is the largest continuous sand desert in the world?',['The Empty Quarter (Rub\' al Khali)','Nafud Desert','Dahna Desert','Atacama Desert']],
+  ['The ancient site of Hegra (Mada\'in Salih) is in which governorate?',['AlUla','Tabuk','Taif','Hail']],
+  ['Which city is called the Bride of the Red Sea?',['Jeddah','Yanbu','Jazan','Umluj']],
+  ['Which sea borders the coast of the Eastern Province?',['The Arabian Gulf','The Red Sea','The Arabian Sea','The Mediterranean']],
+  ['How many bones are in the adult human body?',['206','186','226','300']],
+  ['What is the highest mountain in the world?',['Everest','Kilimanjaro','Mont Blanc','K2']],
+  ['What is the largest ocean in the world?',['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean']],
+  ['What is the currency of Japan?',['Yen','Yuan','Won','Rupee']],
+  ['Which chemical element has the symbol O?',['Oxygen','Gold','Ozone','Iron']],
+  ['What is the longest surah in the Holy Quran?',['Al-Baqarah','Al Imran','An-Nisa','Al-A\'raf']],
+  ['Which planet is known as the Red Planet?',['Mars','Venus','Jupiter','Mercury']],
+  ['How many days are in a leap year?',['366','365','364','360']]
+ ],
+ riddles:[
+  ['The more you take, the bigger it gets. What is it?','A hole'],
+  ['What gets wetter the more it dries?','A towel'],
+  ['What has keys but can\'t open locks?','A piano'],
+  ['What breaks as soon as you say its name?','Silence'],
+  ['What can you catch but not throw?','A cold'],
+  ['What goes up but never comes down?','Your age'],
+  ['What can you hold in your left hand but never in your right hand?','Your right hand'],
+  ['What has cities but no houses, rivers but no water?','A map'],
+  ['What comes once in a minute, twice in a moment, but never in a thousand years?','The letter M']
+ ],
+ facts:[
+  'Properly stored honey almost never spoils; edible honey has been found in ancient Egyptian tombs.',
+  'The Empty Quarter covers roughly 650,000 square kilometres.',
+  'Sunlight takes about 8 minutes to reach Earth.',
+  'The Red Sea is one of the saltiest seas in the world because of strong evaporation and few rivers flowing into it.',
+  'Giraffes sleep in very short bursts, often less than two hours a day.',
+  'A camel can drink around 100 litres of water in one go.',
+  'The unification of the Kingdom as Saudi Arabia was declared on 23 September 1932, now the National Day.',
+  'Babies are born with more bones than adults; some fuse as we grow, leaving 206.'
+ ]
+}}};
+const SET={kids:{rounds:6,aiMistake:.5,pairs:6},adults:{rounds:8,aiMistake:.12,pairs:8}};
+
+let lang=store.get('lang','ar');if(!UI[lang])lang='ar';
+let mode=store.get('mode','adults');if(!SET[mode])mode='adults';
+const T=()=>UI[lang];
+const D=()=>Object.assign({},SET[mode],CONTENT[lang][mode]);
 const key=k=>k+'-'+mode;
 
 /* trip clock */
@@ -261,51 +365,53 @@ let qList,qi,qScore;
 const qBest=()=>store.get(key('qbest'),0);
 const qStart=()=>{qList=shuffle(D().quiz).slice(0,D().rounds);qi=0;qScore=0;qShow()};
 const qShow=()=>{
-  const n=qList.length;
+  const n=qList.length,t=T();
   $('qs').textContent=qScore;$('qb').textContent=qBest();$('qnext').hidden=true;
   if(qi>=n){
     if(qScore>qBest())store.set(key('qbest'),qScore);$('qb').textContent=qBest();
-    $('qn').textContent='انتهت الجولة';
-    $('qt').textContent=(qScore>=n-1?'ممتاز! ':qScore>=n/2?'حلو! ':'')+'نتيجتك '+qScore+' من '+n;
-    $('qo').innerHTML='';$('qnext').textContent='جولة جديدة';$('qnext').hidden=false;return;
+    $('qn').textContent=t.roundOver;
+    $('qt').textContent=(qScore>=n-1?t.great:qScore>=n/2?t.nice:'')+t.result(qScore,n);
+    $('qo').innerHTML='';$('qnext').textContent=t.newQuiz;$('qnext').hidden=false;return;
   }
   const [q,a]=qList[qi];
-  $('qn').textContent='سؤال '+(qi+1)+' من '+n;$('qt').textContent=q;
+  $('qn').textContent=t.qOf(qi+1,n);$('qt').textContent=q;
   const opts=shuffle(a);
   $('qo').innerHTML=opts.map(()=>'<button></button>').join('');
   [...$('qo').children].forEach((b,i)=>{b.textContent=opts[i];b.onclick=()=>{
     const right=opts[i]===a[0];if(right)qScore++;
     [...$('qo').children].forEach(x=>{x.disabled=true;if(x.textContent===a[0])x.classList.add('ok')});
     if(!right)b.classList.add('bad');
-    $('qs').textContent=qScore;$('qnext').textContent=qi===n-1?'شوف النتيجة':'السؤال التالي';$('qnext').hidden=false;
+    $('qs').textContent=qScore;$('qnext').textContent=qi===n-1?T().seeResult:T().nextQ;$('qnext').hidden=false;
   }});
 };
 $('qnext').onclick=()=>{if(qi>=qList.length)qStart();else{qi++;qShow()}};
 
 /* riddles */
 let rList,ri;
-const rShow=()=>{$('rn').textContent='لغز '+(ri+1)+' من '+rList.length;$('rt').textContent=rList[ri][0];$('ra').textContent='';$('rshow').disabled=false};
+const rShow=()=>{$('rn').textContent=T().rOf(ri+1,rList.length);$('rt').textContent=rList[ri][0];$('ra').textContent='';$('rshow').disabled=false};
 const rStart=()=>{rList=shuffle(D().riddles);ri=0;rShow()};
-$('rshow').onclick=()=>{$('ra').textContent='الجواب: '+rList[ri][1];$('rshow').disabled=true};
+$('rshow').onclick=()=>{$('ra').textContent=T().answer+rList[ri][1];$('rshow').disabled=true};
 $('rnext').onclick=()=>{ri++;if(ri>=rList.length){rList=shuffle(D().riddles);ri=0}rShow()};
 
 /* tic-tac-toe */
 const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let B,xOver,xBusy=false,xRec;
+let B,xOver,xBusy=false,xRec,xState='turn';
 const win=b=>{for(const[a,c,d]of L)if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];return b.every(Boolean)?'d':null};
 const mm=(b,me)=>{const r=win(b);if(r==='O')return 1;if(r==='X')return -1;if(r==='d')return 0;
   let best=me?-2:2;for(let i=0;i<9;i++)if(!b[i]){b[i]=me?'O':'X';const v=mm(b,!me);b[i]=null;best=me?Math.max(best,v):Math.min(best,v)}return best};
 const aiMove=()=>{const free=B.map((v,i)=>v?null:i).filter(v=>v!==null);
   if(Math.random()<D().aiMistake)return free[Math.floor(Math.random()*free.length)];
   let bi=free[0],bv=-2;for(const i of free){B[i]='O';const v=mm(B,false);B[i]=null;if(v>bv){bv=v;bi=i}}return bi};
-const xDraw=()=>{$('xb').innerHTML=B.map((v,i)=>'<button aria-label="خانة '+(i+1)+'" class="'+(v==='X'?'x':v==='O'?'o':'')+'" data-i="'+i+'">'+(v==='X'?'✕':v==='O'?'◯':'')+'</button>').join('');
+const xMsg={turn:'yourTurn',think:'thinking',X:'won',O:'lost',d:'draw'};
+const xStatus=s=>{xState=s;$('xs').textContent=T()[xMsg[s]]};
+const xDraw=()=>{$('xb').innerHTML=B.map((v,i)=>'<button aria-label="'+T().cell+(i+1)+'" class="'+(v==='X'?'x':v==='O'?'o':'')+'" data-i="'+i+'">'+(v==='X'?'✕':v==='O'?'◯':'')+'</button>').join('');
   $('xw').textContent=xRec.w;$('xd').textContent=xRec.d;$('xl').textContent=xRec.l};
-const xEnd=r=>{xOver=true;if(r==='X'){xRec.w++;$('xs').textContent='فزت! أحسنت'}else if(r==='O'){xRec.l++;$('xs').textContent='فاز الجوال هالمرة'}else{xRec.d++;$('xs').textContent='تعادل'}store.set(key('xrec'),xRec);xDraw()};
+const xEnd=r=>{xOver=true;if(r==='X')xRec.w++;else if(r==='O')xRec.l++;else xRec.d++;xStatus(r);store.set(key('xrec'),xRec);xDraw()};
 $('xb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||xOver||xBusy)return;const i=+b.dataset.i;if(B[i])return;
   B[i]='X';const r=win(B);if(r){xEnd(r);return}
-  $('xs').textContent='الجوال يفكر…';xDraw();xBusy=true;const game=B;
-  setTimeout(()=>{xBusy=false;if(game!==B||xOver)return;B[aiMove()]='O';const r2=win(B);if(r2)xEnd(r2);else{$('xs').textContent='دورك';xDraw()}},450)});
-const xReset=()=>{xRec=store.get(key('xrec'),{w:0,d:0,l:0});B=Array(9).fill(null);xOver=false;xBusy=false;$('xs').textContent='دورك';xDraw()};
+  xStatus('think');xDraw();xBusy=true;const game=B;
+  setTimeout(()=>{xBusy=false;if(game!==B||xOver)return;B[aiMove()]='O';const r2=win(B);if(r2)xEnd(r2);else{xStatus('turn');xDraw()}},450)});
+const xReset=()=>{xRec=store.get(key('xrec'),{w:0,d:0,l:0});B=Array(9).fill(null);xOver=false;xBusy=false;xStatus('turn');xDraw()};
 $('xr').onclick=xReset;
 
 /* memory */
@@ -320,14 +426,17 @@ const SH=[
  ['#c47a12','<path d="M62 8 A42 42 0 1 0 62 92 A32 32 0 1 1 62 8 Z"/>']
 ];
 let mCards,mOpen,mTries,mDone,mLock,mTimer;
+const mMsg=()=>{const best=store.get(key('mbest'),0);
+  if(mCards&&mDone===D().pairs)$('mm').textContent=T().memDone(mTries,best);
+  else $('mm').textContent=best?T().memBest(best):T().memHint};
 const mStart=()=>{clearTimeout(mTimer);const p=D().pairs,ks=[...Array(p).keys()];mCards=shuffle([...ks,...ks]);mOpen=[];mTries=0;mDone=0;mLock=false;
-  $('mb').innerHTML=mCards.map((k,i)=>'<button aria-label="بطاقة '+(i+1)+'" data-i="'+i+'"><svg viewBox="0 0 100 100" fill="'+SH[k][0]+'">'+SH[k][1]+'</svg></button>').join('');
-  $('mt').textContent=0;const best=store.get(key('mbest'),0);$('mm').textContent=best?'أفضل نتيجة: '+best+' محاولة':'اقلب بطاقتين متشابهتين'};
+  $('mb').innerHTML=mCards.map((k,i)=>'<button aria-label="'+T().card+(i+1)+'" data-i="'+i+'"><svg viewBox="0 0 100 100" fill="'+SH[k][0]+'">'+SH[k][1]+'</svg></button>').join('');
+  $('mt').textContent=0;mMsg()};
 $('mb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||mLock||b.classList.contains('up')||b.classList.contains('done'))return;
   b.classList.add('up');mOpen.push(b);if(mOpen.length<2)return;
   mTries++;$('mt').textContent=mTries;const[a,c]=mOpen;
   if(mCards[a.dataset.i]===mCards[c.dataset.i]){a.classList.replace('up','done');c.classList.replace('up','done');mOpen=[];mDone++;
-    if(mDone===D().pairs){const best=store.get(key('mbest'),0);if(!best||mTries<best)store.set(key('mbest'),mTries);$('mm').textContent='خلصت في '+mTries+' محاولة · أفضل نتيجة: '+store.get(key('mbest'),mTries)}}
+    if(mDone===D().pairs){const best=store.get(key('mbest'),0);if(!best||mTries<best)store.set(key('mbest'),mTries);mMsg()}}
   else{mLock=true;mTimer=setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');mOpen=[];mLock=false},800)}});
 $('mr').onclick=mStart;
 
@@ -337,12 +446,22 @@ const fShow=()=>{$('ft').textContent=fList[fi]};
 const fStart=()=>{fList=shuffle(D().facts);fi=0;fShow()};
 $('fn').onclick=()=>{fi=(fi+1)%fList.length;if(fi===0)fList=shuffle(D().facts);fShow()};
 
+/* language: switches all text and page direction */
+const applyLang=()=>{
+  const t=T(),h=document.documentElement;
+  h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';document.title=t.title;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=t[el.dataset.i];if(typeof v==='string')el.textContent=v});
+  $('lang').textContent=t.langBtn;
+  document.querySelector('.who').setAttribute('aria-label',lang==='ar'?'اختر الفئة':'Choose a group');
+};
+const restartAll=()=>{qStart();rStart();xReset();mStart();fStart()};
+$('lang').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';store.set('lang',lang);applyLang();restartAll()});
+
 /* audience switch */
 const whoBtns=[...document.querySelectorAll('.who button')];
-const setMode=m=>{mode=m;store.set('mode',m);whoBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-  qStart();rStart();xReset();mStart();fStart()};
+const setMode=m=>{mode=m;store.set('mode',m);whoBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));restartAll()};
 whoBtns.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.m!==mode)setMode(b.dataset.m)}));
-setMode(mode);
+applyLang();setMode(mode);
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
