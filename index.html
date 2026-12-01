@@ -39,7 +39,7 @@ h1{font-size:clamp(32px,8vw,44px)}h2{font-size:24px;margin-bottom:6px}
 .who button{background:transparent;font-size:17px}
 .who button[aria-pressed=true]{background:var(--coral);color:#fff}
 .who small{display:block;font-weight:400;font-size:13px;opacity:.85}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tabs button{flex:none}
 button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:var(--peach);color:var(--ink)}
 button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -72,6 +72,9 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .yt svg{width:26px;height:18px}
 .books p{margin:6px 0;font-size:17px}
 .books small{color:var(--mute);display:block;margin-top:10px}
+.akh{display:flex;align-items:center;gap:10px;width:100%;background:#e6f2ef;color:#1f6e45;border:2px solid #2e9d5b;border-radius:16px;padding:10px 14px;margin-bottom:12px;text-align:start;text-decoration:none;font-weight:700;min-height:52px}
+.akh svg{flex:none;width:30px;height:21px}
+.akh small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .note{color:var(--mute);font-size:13px;text-align:center;margin-top:16px}
 [hidden]{display:none!important}
 .lang{font-size:15px;min-height:40px;padding:6px 14px;background:var(--card);border-color:var(--line)}
@@ -116,6 +119,8 @@ html[dir=ltr] body{font-family:Tajawal,system-ui,sans-serif}
       </g>
     </svg>
   </div>
+
+  <a class="akh" href="https://www.youtube.com/channel/UCtUor2SqesPS3b_SMFtLT_w" target="_blank" rel="noopener"><svg viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#c4302b"/><polygon points="10,5 18,9 10,13" fill="#fff"/></svg><span><span data-i="akhTop">ملخصات كتب — قناة أخضر على يوتيوب</span><small data-i="akhSub">اضغط هنا لفتح القناة (تحتاج إنترنت)</small></span></a>
 
   <div class="who" role="group">
     <button data-m="kids" aria-pressed="false"><span data-i="kids">أطفال</span><small data-i="kidsSub">أسئلة سهلة وألعاب أبسط</small></button>
@@ -185,14 +190,14 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 /* نصوص الواجهة بالعربي والإنجليزي */
 const UI={
 ar:{title:'رحلة ممتعة',sub:'تسلية خفيفة لين توصل',clock:'مدة الرحلة',kids:'أطفال',kidsSub:'أسئلة سهلة وألعاب أبسط',adults:'كبار',adultsSub:'أسئلة أصعب وتحدّي أكبر',
- tQuiz:'مسابقة',tBooks:'ملخصات كتب',booksTitle:'قناة أخضر — ملخصات الكتب',booksText:'قناة على يوتيوب تبسّط أشهر الكتب في حلقات كرتونية قصيرة: تطوير الذات، والإدارة، وعلم النفس، وغيرها. مناسبة لوقت الطريق.',booksBtn:'افتح القناة على يوتيوب',booksNote:'مشاهدة الفيديوهات تحتاج إنترنت. القناة مستقلة وما لها علاقة بهذي الصفحة.',tRiddle:'ألغاز',tXo:'إكس أو',tMem:'الذاكرة',tFact:'هل تعلم؟',score:'النقاط',best:'أفضل نتيجة',think:'فكّر قبل ما تكشف',reveal:'اكشف الجواب',nextRiddle:'لغز ثاني',
+ tQuiz:'مسابقة',tBooks:'ملخصات كتب',akhTop:'ملخصات كتب — قناة أخضر على يوتيوب',akhSub:'اضغط هنا لفتح القناة (تحتاج إنترنت)',booksTitle:'قناة أخضر — ملخصات الكتب',booksText:'قناة على يوتيوب تبسّط أشهر الكتب في حلقات كرتونية قصيرة: تطوير الذات، والإدارة، وعلم النفس، وغيرها. مناسبة لوقت الطريق.',booksBtn:'افتح القناة على يوتيوب',booksNote:'مشاهدة الفيديوهات تحتاج إنترنت. القناة مستقلة وما لها علاقة بهذي الصفحة.',tRiddle:'ألغاز',tXo:'إكس أو',tMem:'الذاكرة',tFact:'هل تعلم؟',score:'النقاط',best:'أفضل نتيجة',think:'فكّر قبل ما تكشف',reveal:'اكشف الجواب',nextRiddle:'لغز ثاني',
  xoTitle:'أنت ✕ ضد الجوال ◯',wins:'فوزك',draws:'تعادل',phone:'الجوال',newRound:'جولة جديدة',memTitle:'طابق الأشكال',tries:'المحاولات',restart:'ابدأ من جديد',nextFact:'معلومة ثانية',
  note:'بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب',langBtn:'English',
  qOf:(i,n)=>'سؤال '+i+' من '+n,roundOver:'انتهت الجولة',result:(s,n)=>'نتيجتك '+s+' من '+n,great:'ممتاز! ',nice:'حلو! ',nextQ:'السؤال التالي',seeResult:'شوف النتيجة',newQuiz:'جولة جديدة',
  rOf:(i,n)=>'لغز '+i+' من '+n,answer:'الجواب: ',yourTurn:'دورك',thinking:'الجوال يفكر…',won:'فزت! أحسنت',lost:'فاز الجوال هالمرة',draw:'تعادل',
  memHint:'اقلب بطاقتين متشابهتين',memBest:n=>'أفضل نتيجة: '+n+' محاولة',memDone:(t,b)=>'خلصت في '+t+' محاولة · أفضل نتيجة: '+b,cell:'خانة ',card:'بطاقة '},
 en:{title:'Fun Ride',sub:'Light fun until you arrive',clock:'Ride time',kids:'Kids',kidsSub:'Easy questions, simpler games',adults:'Adults',adultsSub:'Harder questions, bigger challenge',
- tQuiz:'Quiz',tBooks:'Book summaries',booksTitle:'Akhdar — book summaries',booksText:'A YouTube channel (in Arabic) that turns well-known books into short animated episodes: self-development, management, psychology and more. Great for the ride.',booksBtn:'Open the channel on YouTube',booksNote:'Watching videos needs internet. The channel is independent and not affiliated with this page.',tRiddle:'Riddles',tXo:'Tic-Tac-Toe',tMem:'Memory',tFact:'Did you know?',score:'Score',best:'Best',think:'Think before you reveal',reveal:'Show answer',nextRiddle:'Next riddle',
+ tQuiz:'Quiz',tBooks:'Book summaries',akhTop:'Book summaries — Akhdar on YouTube',akhSub:'Tap to open the channel (needs internet)',booksTitle:'Akhdar — book summaries',booksText:'A YouTube channel (in Arabic) that turns well-known books into short animated episodes: self-development, management, psychology and more. Great for the ride.',booksBtn:'Open the channel on YouTube',booksNote:'Watching videos needs internet. The channel is independent and not affiliated with this page.',tRiddle:'Riddles',tXo:'Tic-Tac-Toe',tMem:'Memory',tFact:'Did you know?',score:'Score',best:'Best',think:'Think before you reveal',reveal:'Show answer',nextRiddle:'Next riddle',
  xoTitle:'You ✕ vs the phone ◯',wins:'You',draws:'Draws',phone:'Phone',newRound:'New round',memTitle:'Match the shapes',tries:'Tries',restart:'Start over',nextFact:'Another fact',
  note:'Works offline after the first visit · No passenger data is collected',langBtn:'عربي',
  qOf:(i,n)=>'Question '+i+' of '+n,roundOver:'Round over',result:(s,n)=>'You scored '+s+' of '+n,great:'Excellent! ',nice:'Nice! ',nextQ:'Next question',seeResult:'See result',newQuiz:'New round',
