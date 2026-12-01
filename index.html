@@ -67,6 +67,11 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .mem button:not(.up):not(.done) svg{visibility:hidden}
 .mem button.done{opacity:.55}
 .fact{font-size:20px;font-weight:500;min-height:110px;display:flex;align-items:center;border-inline-start:4px solid var(--coral);padding-inline-start:14px;margin:8px 0}
+.yt{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#c4302b;color:#fff;font-weight:700;min-height:48px;border-radius:12px;margin-top:14px}
+.yt:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.yt svg{width:26px;height:18px}
+.books p{margin:6px 0;font-size:17px}
+.books small{color:var(--mute);display:block;margin-top:10px}
 .note{color:var(--mute);font-size:13px;text-align:center;margin-top:16px}
 [hidden]{display:none!important}
 .lang{font-size:15px;min-height:40px;padding:6px 14px;background:var(--card);border-color:var(--line)}
@@ -123,6 +128,7 @@ html[dir=ltr] body{font-family:Tajawal,system-ui,sans-serif}
     <button role="tab" data-t="xo" aria-selected="false" data-i="tXo">إكس أو</button>
     <button role="tab" data-t="mem" aria-selected="false" data-i="tMem">الذاكرة</button>
     <button role="tab" data-t="fact" aria-selected="false" data-i="tFact">هل تعلم؟</button>
+    <button role="tab" data-t="books" aria-selected="false" data-i="tBooks">ملخصات كتب</button>
   </div>
 
   <section class="card" id="quiz">
@@ -160,6 +166,13 @@ html[dir=ltr] body{font-family:Tajawal,system-ui,sans-serif}
     <button class="main" id="fn" data-i="nextFact">معلومة ثانية</button>
   </section>
 
+  <section class="card books" id="books" hidden>
+    <h2 data-i="booksTitle">قناة أخضر — ملخصات الكتب</h2>
+    <p data-i="booksText">قناة على يوتيوب تبسّط أشهر الكتب في حلقات كرتونية قصيرة: تطوير الذات، والإدارة، وعلم النفس، وغيرها. مناسبة لوقت الطريق.</p>
+    <a class="yt" href="https://www.youtube.com/channel/UCtUor2SqesPS3b_SMFtLT_w" target="_blank" rel="noopener"><svg viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#fff"/><polygon points="10,5 18,9 10,13" fill="#c4302b"/></svg><span data-i="booksBtn">افتح القناة على يوتيوب</span></a>
+    <small data-i="booksNote">مشاهدة الفيديوهات تحتاج إنترنت. القناة مستقلة وما لها علاقة بهذي الصفحة.</small>
+  </section>
+
   <p class="note" data-i="note">بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب</p>
 </div>
 
@@ -172,14 +185,14 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 /* نصوص الواجهة بالعربي والإنجليزي */
 const UI={
 ar:{title:'رحلة ممتعة',sub:'تسلية خفيفة لين توصل',clock:'مدة الرحلة',kids:'أطفال',kidsSub:'أسئلة سهلة وألعاب أبسط',adults:'كبار',adultsSub:'أسئلة أصعب وتحدّي أكبر',
- tQuiz:'مسابقة',tRiddle:'ألغاز',tXo:'إكس أو',tMem:'الذاكرة',tFact:'هل تعلم؟',score:'النقاط',best:'أفضل نتيجة',think:'فكّر قبل ما تكشف',reveal:'اكشف الجواب',nextRiddle:'لغز ثاني',
+ tQuiz:'مسابقة',tBooks:'ملخصات كتب',booksTitle:'قناة أخضر — ملخصات الكتب',booksText:'قناة على يوتيوب تبسّط أشهر الكتب في حلقات كرتونية قصيرة: تطوير الذات، والإدارة، وعلم النفس، وغيرها. مناسبة لوقت الطريق.',booksBtn:'افتح القناة على يوتيوب',booksNote:'مشاهدة الفيديوهات تحتاج إنترنت. القناة مستقلة وما لها علاقة بهذي الصفحة.',tRiddle:'ألغاز',tXo:'إكس أو',tMem:'الذاكرة',tFact:'هل تعلم؟',score:'النقاط',best:'أفضل نتيجة',think:'فكّر قبل ما تكشف',reveal:'اكشف الجواب',nextRiddle:'لغز ثاني',
  xoTitle:'أنت ✕ ضد الجوال ◯',wins:'فوزك',draws:'تعادل',phone:'الجوال',newRound:'جولة جديدة',memTitle:'طابق الأشكال',tries:'المحاولات',restart:'ابدأ من جديد',nextFact:'معلومة ثانية',
  note:'بعد أول فتحة تشتغل الألعاب بدون إنترنت · ما تجمع أي بيانات عن الراكب',langBtn:'English',
  qOf:(i,n)=>'سؤال '+i+' من '+n,roundOver:'انتهت الجولة',result:(s,n)=>'نتيجتك '+s+' من '+n,great:'ممتاز! ',nice:'حلو! ',nextQ:'السؤال التالي',seeResult:'شوف النتيجة',newQuiz:'جولة جديدة',
  rOf:(i,n)=>'لغز '+i+' من '+n,answer:'الجواب: ',yourTurn:'دورك',thinking:'الجوال يفكر…',won:'فزت! أحسنت',lost:'فاز الجوال هالمرة',draw:'تعادل',
  memHint:'اقلب بطاقتين متشابهتين',memBest:n=>'أفضل نتيجة: '+n+' محاولة',memDone:(t,b)=>'خلصت في '+t+' محاولة · أفضل نتيجة: '+b,cell:'خانة ',card:'بطاقة '},
 en:{title:'Fun Ride',sub:'Light fun until you arrive',clock:'Ride time',kids:'Kids',kidsSub:'Easy questions, simpler games',adults:'Adults',adultsSub:'Harder questions, bigger challenge',
- tQuiz:'Quiz',tRiddle:'Riddles',tXo:'Tic-Tac-Toe',tMem:'Memory',tFact:'Did you know?',score:'Score',best:'Best',think:'Think before you reveal',reveal:'Show answer',nextRiddle:'Next riddle',
+ tQuiz:'Quiz',tBooks:'Book summaries',booksTitle:'Akhdar — book summaries',booksText:'A YouTube channel (in Arabic) that turns well-known books into short animated episodes: self-development, management, psychology and more. Great for the ride.',booksBtn:'Open the channel on YouTube',booksNote:'Watching videos needs internet. The channel is independent and not affiliated with this page.',tRiddle:'Riddles',tXo:'Tic-Tac-Toe',tMem:'Memory',tFact:'Did you know?',score:'Score',best:'Best',think:'Think before you reveal',reveal:'Show answer',nextRiddle:'Next riddle',
  xoTitle:'You ✕ vs the phone ◯',wins:'You',draws:'Draws',phone:'Phone',newRound:'New round',memTitle:'Match the shapes',tries:'Tries',restart:'Start over',nextFact:'Another fact',
  note:'Works offline after the first visit · No passenger data is collected',langBtn:'عربي',
  qOf:(i,n)=>'Question '+i+' of '+n,roundOver:'Round over',result:(s,n)=>'You scored '+s+' of '+n,great:'Excellent! ',nice:'Nice! ',nextQ:'Next question',seeResult:'See result',newQuiz:'New round',
